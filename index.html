@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ohjelmistokehittäjä</title>
+
+    <!-- Bootstrap link -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- This Bootstrap page i have made is my studies task real content could be different 
+    to make this page i have took some ideas from the official Bootstrap page and some other pages
+    like amiskoodi.fi like grid thing box and cards and some other things. 
+    Also i took help from AI and youtube to make this page. 
+    Afetr completing my steps i asked AI to fix the structure because on some steps i was really stuck
+    and it was really hard to find the solution so AI helped me to fix the structure and also i asked AI 
+    to trasnlate the content in 3 languages. I have used AI as a tool to make this page but the content
+    is my own and i have made the structure and design of this page.
+     I have explaind the structure and design of this page in comments in the code.´
+     I have made this page in 3 languages Finnish, Swedish and English main is always Finnish and made a class .t
+     to change the language inside the heading or p section as span. 
+     I have used data attributes to store the content in 3 languages and JavaScript
+      to change the content when a language button is clicked after refreshing the page will set on Finnish.
+     I have writen the comments in English so everyone can understand it.
+     I have also added full form of classes in the comments so everyone can understand it esim bg = background.
+     I have made this page for different screen sizes like phone, tablet and computer. 
+     I have used Bootstrap grid system to make this page responsive. 
+     I have also used CSS variables to make the colours of the boxes and cards.
+     I have tried other many colours but i have used these colours because
+    they are good for the eyes and also they are good for the design of this page.
+    Code lines are more than 1000 but I have tried to make the code clean and easy to understand
+    but it just a copy paste after making 1st card so it was not hectic only i put Finnish and VS code gave
+    the rest languages and suggestions automatically. And after completing the whole page 
+     I asked AI to check the code and it gave me some suggestions
+    to make the code better and also it gave me some suggestions to make the design better.
+     I have used those suggestions and made the page better.   
+     I have also added my name in the footer and it is in a different colour because i wanted to make it stand out.
+     This is the best i can explain the structure and design of this page. I hope you understand it.
+     Anybody can use this page and change the content and colours as they want.
+     This is all from my side..
+    -->
+    <style>
+      /*  CSS for the course boxes and cards. I have used CSS variables for the colours of the boxes. */
+
+      /* I have made 3 course boxes and made 3 colour sets, one for each box. Every set has 3 colours:
+         --main = border and title colour, --light = heading bar, --card = card background.
+         A box with class "blue" uses the blue set, and so on. */
+      .blue {
+        --main: #185fa5;
+        --light: #e6f1fb;
+        --card: #f3f8fd;
+      }
+      .green {
+        --main: #0f6e56;
+        --light: #e1f5ee;
+        --card: #f2faf7;
+      }
+      .orange {
+        --main: #ba7517;
+        --light: #faeeda;
+        --card: #fef8ee;
+      }
+
+      /* Courses/Cards will be in boxes. */
+      .box {
+        border: 2px solid var(--main);
+        border-radius: 15px;
+        overflow: hidden;
+        margin-bottom: 24px;
+      }
+      /* The heading bar of each box (uses the colours of the box) */
+      .box h2 {
+        background: var(--light);
+        color: var(--main);
+        margin: 0;
+        padding: 16px;
+        font-size: 1.4rem;
+      }
+
+      /* Course card. I have set the height 100% because I want the cards in each row to have the same height. */
+      .course {
+        background: var(--card);
+        border: 1px solid var(--main);
+        border-radius: 8px;
+        padding: 15px;
+        height: 100%;
+        transition: 0.5s ease; 
+      }
+      /* Hover effect: When the mouse is on a card it goes up a little and gets a shadow */
+      .course:hover {
+        transform: translateY(-10px);
+        box-shadow: 10px 20px 20px rgba(0, 0, 0, 0.35);
+      }
+      .course h3 {
+        font-size: 1rem;
+        color: var(--main);
+      }
+      .course p {
+        font-size: 0.9rem;
+        margin: 0;
+      }
+
+      /* The short note under the orange heading */
+      .note {
+        font-size: 0.95rem;
+        margin-bottom: 16px;
+      }
+
+      /* My name in the footer gets its own colour. */
+      .author {
+        color: #ffd27a;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <!-- Body has no special class, Bootstrap makes the text and background normal -->
+  <body>
+                              <!-- TOP BAR with language buttons -->
+    <!-- navbar = Bootstrap top bar. navbar-dark, bg-dark = background dark. -->
+    <nav class="navbar navbar-dark bg-dark">
+      <!-- container = a box in the middle with space on both sides.
+        It changes its width by screen size. Its in middle because the main content will  be in middle too for big screens -->
+      <div class="container">
+        <!-- navbar-brand = the site name on the left in a bigger text -->
+        <span class="navbar-brand">Software Development Curriculum</span>
+        <div>
+          <!-- btn = button look. btn-sm = small button. btn-outline-light = no fill, only a white border.
+               onclick calls my JavaScript function setLang ( JS at the bottom of the page). -->
+          <button class="btn btn-sm btn-outline-light" onclick="setLang('fi')">
+            FI
+          </button>
+          <button class="btn btn-sm btn-outline-light" onclick="setLang('sv')">
+            SV
+          </button>
+          <button class="btn btn-sm btn-outline-light" onclick="setLang('en')">
+            EN
+          </button>
+        </div>
+      </div>
+    </nav>
+
+                                      <!-- PAGE HEADING -->
+    <!-- text-center = text in the middle. py-5 = padding y (up and down) level 5,
+         so there is space above and below.
+         The light blue background is written in style because I use it only here. -->
+    <div class="text-center py-5" style="background: #e6f1fb">
+      <h1 style="color: #0c447c">
+        <span
+          class="t"
+          data-fi="Ohjelmistokehittäjä"
+          data-sv="Programvaruutvecklare"
+          data-en="Software developer"
+          >Ohjelmistokehittäjä</span
+        >
+      </h1>
+      <!-- fs-2 = font size 2 (a bit bigger text). mb-3 = margin bottom 3 (a small space under the text). -->
+      <p class="fs-2 mb-3">
+        <span
+          class="t"
+          data-fi="Opintopolku"
+          data-sv="Studieväg"
+          data-en="The study path"
+          >Opintopolku</span
+        >
+      </p>
+      <!-- fs-3 = font size 3 (a bit smaller than the previous text). -->
+      <p class="fs-3">
+        <span
+          class="t"
+          data-fi="180 osp = 145 ammatilliset + 35 yhteiset"
+          data-sv="180 osp = 145 yrkesinriktade + 35 gemensamma"
+          data-en="180 osp = 145 core + 35 common"
+          >180 osp = 145 ammatilliset + 35 yhteiset</span
+        >
+      </p>
+    </div>
+
+                              <!-- MAIN PART -->
+    <!--
+  I used the Bootstrap grid here because I wanted the page to have a big box on the left
+  and a smaller part on the right. The Bootstrap grid is a system of rows and columns.
+  Every row has 12 equal parts. So I used col-lg-8 for the left side
+  (8 parts) and col-lg-4 for the right side (4 parts). 8 + 4 = 12, so the line is full.
+  I used lg because I want the two sides next to each other only on a big screen.
+   On a phone or a tablet I want them one under the other, so it is easier to read.
+  I used 8 and 4 because the left side has many cards and needs more space.
+  If I want the right side to be wider, I can change the numbers to 7 and 5.
+  The total must always stay 12, because if it is more than 12 the extra column
+  goes to the next line which i have tried and doesn't look well So boxes next to each other are fine for me.
+-->
+    <!-- container-xxl = a middle box that is full width on small screens and at most on very big screens.
+         my-4 = margin y (up and down) level 4, so there is space between the heading and the footer. -->
+    <div class="container-xxl my-4">
+      <!-- row = one line of the Bootstrap grid. The grid has 12 parts.
+           g-3 = gap 3: small space between the left and the right column. -->
+      <div class="row g-3">
+        <!-- LEFT COLUMN. col-lg-8 = 8 of 12 parts on a large screen (lg = 992px or wider).
+             On a phone or a tablet it is the full width, so the right column goes under it. -->
+        <div class="col-lg-8">
+                            <!-- BOX 1: core studies (blue) -->
+          <!-- box blue comes from CSS
+          which i have made and colors are set there so text and background colours will set automatically -->
+          <div class="box blue">
+            <h2>
+              <span
+                class="t"
+                data-fi="Ammatilliset tutkinnon osat (145 osp)"
+                data-sv="Yrkesinriktade examensdelar (145 kp)"
+                data-en="Core subjects (145 credits)"
+                >Ammatilliset tutkinnon osat (145 osp)</span
+              >
+            </h2>
+            <!-- p-3 = padding 3: space inside the box around the cards -->
+            <div class="p-3">
+                                <!-- Group 1: ICT basics (25 osp) -->
+              
+              <h5>
+                <span
+                  class="t"
+                  data-fi="Tieto- ja viestintätekniikan perustehtävät (25 osp)"
+                  data-sv="Grunder i informations- och kommunikationsteknik (25 kp)"
+                  data-en="ICT basics (25 credits)"
+                  >Tieto- ja viestintätekniikan perustehtävät (25 osp)</span
+                >
+              </h5>
+              <!-- row-cols-1 row-cols-md-2 row-cols-xl-3 = how many cards are in one line: phone 1,
+                tablet (md = medium or wider) 2, big computer (xl = extra large or wider) 3. -->
+              <!-- g-3 = gap 3: space between the cards. mb-4 = margin bottom 4: space under the whole group. -->
+              <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 mb-4">
+                <!-- col = one cell of the grid. The card course, CSS is inside the col.
+                 To add a card, copy one whole col and change the content. -->
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="TVT-perustehtävät"
+                        data-sv="IKT-grunduppgifter"
+                        data-en="ICT basic tasks"
+                        >TVT-perustehtävät</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Laitteiden ja tiedostojen päivittäinen käyttö."
+                        data-sv="IKT-grunduppgifter. Daglig användning av enheter och filer."
+                        data-en="ICT basic tasks. Everyday use of devices and files."
+                        >Laitteiden ja tiedostojen päivittäinen käyttö.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Asiakaspalvelu"
+                        data-sv="Kundservice"
+                        data-en="Customer service"
+                        >Asiakaspalvelu</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Asiakkaiden auttaminen paikan päällä ja verkossa."
+                        data-sv="Kundservice. Att hjälpa kunder på plats och online."
+                        data-en="Customer service. Helping customers in person and online."
+                        >Asiakkaiden auttaminen paikan päällä ja verkossa.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Esitysgrafiikka"
+                        data-sv="Presentationsgrafik"
+                        data-en="Presentation graphics"
+                        >Esitysgrafiikka</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Diaesitysten suunnittelu."
+                        data-sv="Presentationsgrafik. Att skapa bildspel."
+                        data-en="Presentation graphics. Designing slide presentations."
+                        >Diaesitysten suunnittelu.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Kestävän kehityksen edistäminen, perusteet"
+                        data-sv="Främjande av hållbar utveckling, grunder"
+                        data-en="Promoting sustainable development, basics"
+                        >Kestävän kehityksen edistäminen, perusteet</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Ympäristön huomioiminen työssä."
+                        data-sv="Hållbar utveckling. Att ta hänsyn till miljön i arbetet."
+                        data-en="Sustainable development. Considering the environment at work."
+                        >Ympäristön huomioiminen työssä.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Kuvankäsittely"
+                        data-sv="Bildbehandling"
+                        data-en="Image editing"
+                        >Kuvankäsittely</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Digitaalisten kuvien muokkaus ja parantaminen."
+                        data-sv="Bildbehandling. Att redigera och förbättra digitala bilder."
+                        data-en="Image editing. Editing and improving digital images."
+                        >Digitaalisten kuvien muokkaus ja parantaminen.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Käyttöjärjestelmät"
+                        data-sv="Operativsystem"
+                        data-en="Operating systems"
+                        >Käyttöjärjestelmät</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Miten Windows ja Linux toimivat."
+                        data-sv="Operativsystem. Hur Windows och Linux fungerar."
+                        data-en="Operating systems. How Windows and Linux work."
+                        >Miten Windows ja Linux toimivat.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Laitteistot ja verkot"
+                        data-sv="Hårdvara och nätverk"
+                        data-en="Hardware and networks"
+                        >Laitteistot ja verkot</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Tietokoneen osat ja laitteiden yhdistäminen verkkoon."
+                        data-sv="Hårdvara och nätverk. Datorns delar och hur enheter ansluts till nätverk."
+                        data-en="Hardware and networks. Computer parts and how devices connect."
+                        >Tietokoneen osat ja laitteiden yhdistäminen
+                        verkkoon.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Taulukkolaskenta"
+                        data-sv="Kalkylprogram"
+                        data-en="Spreadsheets"
+                        >Taulukkolaskenta</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Taulukot, kaavat ja kaaviot."
+                        data-sv="Kalkylprogram. Tabeller, formler och diagram."
+                        data-en="Spreadsheets. Tables, formulas and charts."
+                        >Taulukot, kaavat ja kaaviot.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Tekstinkäsittely"
+                        data-sv="Ordbehandling"
+                        data-en="Word processing"
+                        >Tekstinkäsittely</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Asiakirjojen kirjoittaminen ja muotoilu."
+                        data-sv="Ordbehandling. Att skriva och formatera dokument."
+                        data-en="Word processing. Writing and formatting documents."
+                        >Asiakirjojen kirjoittaminen ja muotoilu.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Toiminta digitaalisessa ympäristössä, perusteet"
+                        data-sv="Att verka i en digital miljö, grunder"
+                        data-en="Operating in a digital environment, basics"
+                        >Toiminta digitaalisessa ympäristössä, perusteet</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Digitaalisten työkalujen turvallinen käyttö."
+                        data-sv="Digital miljö. Att använda digitala verktyg säkert."
+                        data-en="Digital environment. Using digital tools safely."
+                        >Digitaalisten työkalujen turvallinen käyttö.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Työelämässä toimiminen, perusteet"
+                        data-sv="Att verka i arbetslivet, grunder"
+                        data-en="Working in the working life, basics"
+                        >Työelämässä toimiminen, perusteet</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Työpaikan säännöt ja tiimityö."
+                        data-sv="Arbetsliv. Arbetsplatsens regler och teamarbete."
+                        data-en="Working life. Workplace rules and teamwork."
+                        >Työpaikan säännöt ja tiimityö.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+                            <!-- Group 2: Programming (45 osp) -->
+              <!-- Copied the previous structure again and modified the content -->
+              <h5>
+                <span
+                  class="t"
+                  data-fi="Ohjelmointi (45 osp)"
+                  data-sv="Programmering (45 kp)"
+                  data-en="Programming (45 credits)"
+                  >Ohjelmointi (45 osp)</span
+                >
+              </h5>
+              <!-- Same row-cols classes as group 1, so all groups behave the same. -->
+              <!-- g-3 = gap 3: space between the cards. mb-4 = margin bottom 4: space under the whole group. -->
+              <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 mb-4">
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Ohjelmointi, perusteet"
+                        data-sv="Programmeringens grunder"
+                        data-en="Programming basics"
+                        >Ohjelmointi, perusteet</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Ohjelmoinnin perusteet C#:lla. Muuttujat, ehtolauseet, silmukat ja funktiot."
+                        data-sv="Programmeringens grunder med C#. Variabler, villkor, loopar och funktioner."
+                        data-en="Programming basics with C#. Variables, conditions, loops and functions."
+                        >Ohjelmoinnin perusteet C#:lla. Muuttujat, ehtolauseet,
+                        silmukat ja funktiot.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Selainohjelmointi"
+                        data-sv="Webbprogrammering"
+                        data-en="Web programming"
+                        >Selainohjelmointi</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Verkkosivut HTML:llä, CSS:llä ja JavaScriptillä."
+                        data-sv="Webbprogrammering. Webbsidor med HTML, CSS och JavaScript."
+                        data-en="Web programming. Websites with HTML, CSS and JavaScript."
+                        >Verkkosivut HTML:llä, CSS:llä ja JavaScriptillä.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Peliohjelmointi"
+                        data-sv="Spelprogrammering"
+                        data-en="Game programming"
+                        >Peliohjelmointi</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Pelien tekeminen C#:lla ja Unityllä perustasolla."
+                        data-sv="Spelprogrammering. Att göra spel med C# och Unity på grundnivå."
+                        data-en="Game programming. Making games with C# and Unity, at a basic level."
+                        >Pelien tekeminen C#:lla ja Unityllä perustasolla.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Olio-ohjelmointi"
+                        data-sv="Objektorienterad programmering"
+                        data-en="Object-oriented programming"
+                        >Olio-ohjelmointi</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Olio-ohjelmointi Pythonilla. Koodin jäsentäminen luokkiin ja olioihin."
+                        data-sv="Objektorienterad programmering med Python. Kod i klasser och objekt."
+                        data-en="Object-oriented programming with Python. Code in classes and objects."
+                        >Olio-ohjelmointi Pythonilla. Koodin jäsentäminen
+                        luokkiin ja olioihin.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+                            <!-- Group 3: Working as a software developer (45 osp) -->
+              <!-- Again i have copied the structure and changed the content -->
+              <h5>
+                <span
+                  class="t"
+                  data-fi="Ohjelmistokehittäjänä toimiminen (45 osp)"
+                  data-sv="Att arbeta som programvaruutvecklare (45 kp)"
+                  data-en="Working as a software developer (45 credits)"
+                  >Ohjelmistokehittäjänä toimiminen (45 osp)</span
+                >
+              </h5>
+              <!-- Same row-cols classes again. -->
+              <!-- g-3 = gap 3: space between the cards. mb-4 = margin bottom 4: space under the whole group. -->
+              <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 mb-4">
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Ohjelmistokehittäjänä toimiminen, perusteet"
+                        data-sv="Att arbeta som programvaruutvecklare, grunder"
+                        data-en="Working as a software developer, basics"
+                        >Ohjelmistokehittäjänä toimiminen, perusteet</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Mitä ohjelmistokehittäjä tekee ja miten projektit etenevät."
+                        data-sv="Grunder. Vad en utvecklare gör och hur projekt fortskrider."
+                        data-en="Basics. What a developer does and how projects work."
+                        >Mitä ohjelmistokehittäjä tekee ja miten projektit
+                        etenevät.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Sovelluksen vaatimusmäärittely"
+                        data-sv="Kravspecifikation"
+                        data-en="Requirements specification"
+                        >Sovelluksen vaatimusmäärittely</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Sen määrittely, mitä sovelluksen pitää tehdä."
+                        data-sv="Kravspecifikation. Att definiera vad appen ska göra."
+                        data-en="Requirements. Defining what the app must do."
+                        >Sen määrittely, mitä sovelluksen pitää tehdä.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Sovelluksen suunnittelu"
+                        data-sv="Appdesign"
+                        data-en="App design"
+                        >Sovelluksen suunnittelu</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Tehtävien, ajan ja tiimityön suunnittelu."
+                        data-sv="Projektplan. Planering av uppgifter, tid och teamarbete."
+                        data-en="Project plan. Tasks, time and teamwork."
+                        >Tehtävien, ajan ja tiimityön suunnittelu.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Sovelluksen toteuttaminen"
+                        data-sv="Genomförande"
+                        data-en="Implementation"
+                        >Sovelluksen toteuttaminen</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Sovelluksen koodin kirjoittaminen."
+                        data-sv="Genomförande. Att skriva appens kod."
+                        data-en="Implementation. Writing the code of the app."
+                        >Sovelluksen koodin kirjoittaminen.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Sovelluksen testaus"
+                        data-sv="Testning"
+                        data-en="Testing"
+                        >Sovelluksen testaus</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Koodin muutosten seuranta Gitillä."
+                        data-sv="Versionshantering. Att spåra kodändringar med Git."
+                        data-en="Version control. Tracking code changes with Git."
+                        >Koodin muutosten seuranta Gitillä.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Sovelluksen katselmointi"
+                        data-sv="Granskning"
+                        data-en="Review"
+                        >Sovelluksen katselmointi</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Sovelluksen tarkistus ja testaus."
+                        data-sv="Granskning. Att kontrollera och testa appen."
+                        data-en="Review. Checking and testing the app."
+                        >Sovelluksen tarkistus ja testaus.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Sovelluksen julkaiseminen"
+                        data-sv="Publicering"
+                        data-en="Release"
+                        >Sovelluksen julkaiseminen</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Sovelluksen julkaiseminen käyttäjille."
+                        data-sv="Publicering. Att publicera appen för användare."
+                        data-en="Release. Publishing the app to users."
+                        >Sovelluksen julkaiseminen käyttäjille.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Tietokannat"
+                        data-sv="Databaser"
+                        data-en="Databases"
+                        >Tietokannat</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Tiedon tallennus, haku ja hallinta."
+                        data-sv="Databaser. Att lagra, söka och hantera data."
+                        data-en="Databases. Storing, searching and managing data."
+                        >Tiedon tallennus, haku ja hallinta.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Rajapinnat"
+                        data-sv="Gränssnitt"
+                        data-en="Interfaces"
+                        >Rajapinnat</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Ohjelmien yhdistäminen rajapintojen (API) avulla."
+                        data-sv="Gränssnitt. Att koppla ihop program via API:er."
+                        data-en="Interfaces. Connecting programs through APIs."
+                        >Ohjelmien yhdistäminen rajapintojen (API) avulla.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Tietoturva"
+                        data-sv="Informationssäkerhet"
+                        data-en="Security"
+                        >Tietoturva</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Sovellusten ja tietojen suojaaminen."
+                        data-sv="Informationssäkerhet. Att skydda appar och data."
+                        data-en="Security. Protecting apps and data."
+                        >Sovellusten ja tietojen suojaaminen.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+                            <!-- Group 4: Software with a component library (30 osp) -->
+              <h5>
+                <span
+                  class="t"
+                  data-fi="Ohjelmiston toteuttaminen ohjelmistokomponenttikirjastolla (30 osp)"
+                  data-sv="Programvaruutveckling med komponentbibliotek (30 kp)"
+                  data-en="Software with a component library (30 credits)"
+                  >Ohjelmiston toteuttaminen ohjelmistokomponenttikirjastolla
+                  (30 osp)</span
+                >
+              </h5>
+              <!-- Here we have only one card, so I used row-cols-1 = 1 card per line. -->
+              <!-- Rest is same. It is the last card of this box. -->
+              <div class="row row-cols-1 g-3">
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Ohjelmiston toteuttaminen ohjelmistokomponenttikirjastolla"
+                        data-sv="Programvaruutveckling med komponentbibliotek"
+                        data-en="Software with a component library"
+                        >Ohjelmiston toteuttaminen
+                        ohjelmistokomponenttikirjastolla</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Ohjelmiston tekeminen valmiilla ohjelmistokomponenttikirjastolla."
+                        data-sv="Att bygga programvara med ett färdigt komponentbibliotek."
+                        data-en="Building software with a ready-made component library."
+                        >Ohjelmiston tekeminen valmiilla
+                        ohjelmistokomponenttikirjastolla.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- To add a new card, copy one div class="col" from the previous card and modify the content -->
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN. col-lg-4 = 4 of 12 parts, so 8 + 4 = 12
+          so this box will appear right nect to the blue box. -->
+        <div class="col-lg-4">
+       <!--  BOX 2: specialization studies (green) and box green came from
+          CSS explained already in previos section.  -->
+          <div class="box green">
+            <h2>
+              <span
+                class="t"
+                data-fi="Erikoistumisopinnot"
+                data-sv="Fördjupningsstudier"
+                data-en="Specializations"
+                >Erikoistumisopinnot</span
+              >
+            </h2>
+            <div class="p-3">
+              <!-- Right column is narrow, so I used row-cols-1 = always 1 card per line and gap
+                between them is 3 as g-3. -->
+              <div class="row row-cols-1 g-3">
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Peliohjelmointiprojekti (15 osp)"
+                        data-sv="Spelprojekt (15 kp)"
+                        data-en="Game project (15 credits)"
+                        >Peliohjelmointiprojekti (15 osp)</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Kokonaisen pelin tekeminen."
+                        data-sv="Spelprojekt. Att bygga ett helt spel."
+                        data-en="Game project. Building a complete game."
+                        >Kokonaisen pelin tekeminen.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Algoritmit ja tekoäly (15 osp)"
+                        data-sv="Algoritmer och AI (15 kp)"
+                        data-en="Algorithms and AI (15 credits)"
+                        >Algoritmit ja tekoäly (15 osp)</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Ongelmanratkaisun menetelmät ja tekoälyn perusteet."
+                        data-sv="Algoritmer och AI. Problemlösningsmetoder och grunderna i AI."
+                        data-en="Algorithms and AI. Problem-solving methods and AI basics."
+                        >Ongelmanratkaisun menetelmät ja tekoälyn
+                        perusteet.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Verkkopalvelun tekninen toteuttaminen (15 osp)"
+                        data-sv="Teknisk del av en webbtjänst (15 kp)"
+                        data-en="Technical side of a web service (15 credits)"
+                        >Verkkopalvelun tekninen toteuttaminen (15 osp)</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Verkkopalvelun tekninen puoli."
+                        data-sv="Webbtjänst. Den tekniska delen av en webbtjänst."
+                        data-en="Web service. Building the technical side of a web service."
+                        >Verkkopalvelun tekninen puoli.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Työtehtävien automatisointi komentokielellä (15 osp)"
+                        data-sv="Automatisering av arbetsuppgifter med skript (15 kp)"
+                        data-en="Automating tasks with scripts (15 credits)"
+                        >Työtehtävien automatisointi komentokielellä (15
+                        osp)</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Tehtävien automatisointi skripteillä."
+                        data-sv="Skript. Att automatisera uppgifter med skript."
+                        data-en="Scripting. Automating tasks with scripts."
+                        >Tehtävien automatisointi skripteillä.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+                       <!--  BOX 3: common studies (orange) and box orange came from CSS. -->
+          
+          <div class="box orange">
+            <h2>
+              <span
+                class="t"
+                data-fi="Yhteiset tutkinnon osat (35 osp, pakolliset)"
+                data-sv="Gemensamma examensdelar (35 kp, obligatoriska)"
+                data-en="Common studies (35 credits, compulsory)"
+                >Yhteiset tutkinnon osat (35 osp, pakolliset)</span
+              >
+            </h2>
+            <div class="p-3">
+                                  <!-- note: the rule for the 35 osp group note = CSS -->
+              <p class="note">
+                <span
+                  class="t"
+                  data-fi="Yhteiset tutkinnon osat ovat pakollisia: yhteensä 35 osp. Näistä kuudesta osasta kootaan oma 35 osp:n paketti. Pakolliset osat (26 osp) opiskellaan aina, ja valinnaisista osista valitaan 9 osp."
+                  data-sv="Gemensamma examensdelar är obligatoriska: sammanlagt 35 kp. Av de här sex delarna bygger man sitt eget paket på 35 kp. De obligatoriska delarna (26 kp) läser alla, och av de valfria delarna väljer man 9 kp."
+                  data-en="Common studies are compulsory: 35 credits in total. From these six parts you build your own package of 35 credits. The compulsory parts (26 credits) are always studied, and 9 credits are chosen from the optional parts."
+                  >Yhteiset tutkinnon osat ovat pakollisia: yhteensä 35 osp.
+                  Näistä kuudesta osasta kootaan oma 35 osp:n paketti.
+                  Pakolliset osat (26 osp) opiskellaan aina, ja valinnaisista
+                  osista valitaan 9 osp.</span
+                >
+              </p>
+              <!-- Right bottom column is also narrow and came under the specialization studies,
+                so I used row-cols-1 = always 1 card per line and gap between them is 2 as g-2 it is for
+                 adjustment the size of this box with the left box for bigger screens. -->
+              <div class="row row-cols-1 g-2">
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Viestintä- ja vuorovaikutusosaaminen, 11 osp (pakollinen)"
+                        data-sv="Kommunikations- och interaktionskompetens, 11 kp (obligatorisk)"
+                        data-en="Communication, 11 credits (compulsory)"
+                        >Viestintä- ja vuorovaikutusosaaminen, 11 osp
+                        (pakollinen)</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Äidinkieli 4, ruotsi 1, englanti 3, digitaalinen ympäristö 2, taide 1."
+                        data-sv="Modersmål 4, andra inhemska språket 1, engelska 3, digital miljö 2, konst 1."
+                        data-en="Mother tongue 4, Swedish 1, English 3, digital environment 2, art 1."
+                        >Äidinkieli 4, ruotsi 1, englanti 3, digitaalinen
+                        ympäristö 2, taide 1.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Viestintä, 0-9 osp (valinnainen)"
+                        data-sv="Kommunikation, 0-9 kp (valfri)"
+                        data-en="Communication, 0-9 credits (optional)"
+                        >Viestintä, 0-9 osp (valinnainen)</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Valitaan 3 osp:n osa-alueita: äidinkieli, ruotsi, englanti, digitaalinen ympäristö, taide tai vapaa osaamisen tunnustaminen."
+                        data-sv="Välj delområden på 3 kp: modersmål, svenska, engelska, digital miljö, konst eller fritt erkännande av kunnande."
+                        data-en="Pick areas worth 3 credits: mother tongue, Swedish, English, digital environment, art, or free recognition of skills."
+                        >Valitaan 3 osp:n osa-alueita: äidinkieli, ruotsi,
+                        englanti, digitaalinen ympäristö, taide tai vapaa
+                        osaamisen tunnustaminen.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Matemaattis-luonnontieteellinen osaaminen, 6 osp (pakollinen)"
+                        data-sv="Matematisk-naturvetenskaplig kompetens, 6 kp (obligatorisk)"
+                        data-en="Maths and science, 6 credits (compulsory)"
+                        >Matemaattis-luonnontieteellinen osaaminen, 6 osp
+                        (pakollinen)</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Matematiikka 4, fysiikka ja kemia 2."
+                        data-sv="Matematik 4, fysik och kemi 2."
+                        data-en="Mathematics 4, physics and chemistry 2."
+                        >Matematiikka 4, fysiikka ja kemia 2.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Matematiikka ja luonnontieteet, 0-9 osp (valinnainen)"
+                        data-sv="Matematik och naturvetenskap, 0-9 kp (valfri)"
+                        data-en="Maths and science, 0-9 credits (optional)"
+                        >Matematiikka ja luonnontieteet, 0-9 osp
+                        (valinnainen)</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Valitaan 3 osp:n osa-alueita: matematiikka, fysiikka ja kemia, projektityöt tai vapaa osaamisen tunnustaminen."
+                        data-sv="Välj delområden på 3 kp: matematik, fysik och kemi, projektarbeten eller fritt erkännande av kunnande."
+                        data-en="Pick areas worth 3 credits: maths, physics and chemistry, project work, or free recognition of skills."
+                        >Valitaan 3 osp:n osa-alueita: matematiikka, fysiikka ja
+                        kemia, projektityöt tai vapaa osaamisen
+                        tunnustaminen.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Yhteiskunta- ja työelämäosaaminen, 9 osp (pakollinen)"
+                        data-sv="Samhälls- och arbetslivskompetens, 9 kp (obligatorisk)"
+                        data-en="Society and working life, 9 credits (compulsory)"
+                        >Yhteiskunta- ja työelämäosaaminen, 9 osp
+                        (pakollinen)</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Kansalaisena toimiminen 2, työelämä 2, ura- ja opintosuunnittelu 1, yrittäjyys 1, työkyky ja hyvinvointi 2, kestävä kehitys 1."
+                        data-sv="Medborgarskap 2, arbetsliv 2, studie- och karriärplanering 1, entreprenörskap 1, arbetsförmåga och välmående 2, hållbar utveckling 1."
+                        data-en="Citizenship 2, working life 2, study and career planning 1, entrepreneurship 1, work ability and wellbeing 2, sustainable development 1."
+                        >Kansalaisena toimiminen 2, työelämä 2, ura- ja
+                        opintosuunnittelu 1, yrittäjyys 1, työkyky ja
+                        hyvinvointi 2, kestävä kehitys 1.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="course">
+                    <h3>
+                      <span
+                        class="t"
+                        data-fi="Yhteiskunta ja työelämä, 0-9 osp (valinnainen)"
+                        data-sv="Samhälle och arbetsliv, 0-9 kp (valfri)"
+                        data-en="Society and working life, 0-9 credits (optional)"
+                        >Yhteiskunta ja työelämä, 0-9 osp (valinnainen)</span
+                      >
+                    </h3>
+                    <p>
+                      <span
+                        class="t"
+                        data-fi="Valitaan 3 osp:n osa-alueita: kansalaisuus, työelämä, yrittäjyys, opiskelijatoiminta, työkyky, kestävä kehitys tai vapaa osaamisen tunnustaminen."
+                        data-sv="Välj delområden på 3 kp: medborgarskap, arbetsliv, entreprenörskap, studerandeverksamhet, arbetsförmåga, hållbar utveckling eller fritt erkännande av kunnande."
+                        data-en="Pick areas worth 3 credits: citizenship, working life, entrepreneurship, student activities, work ability, sustainable development, or free recognition of skills."
+                        >Valitaan 3 osp:n osa-alueita: kansalaisuus, työelämä,
+                        yrittäjyys, opiskelijatoiminta, työkyky, kestävä kehitys
+                        tai vapaa osaamisen tunnustaminen.</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>  
+    </div>
+
+                               <!--  FOOTER  -->
+    <!-- bg-dark = dark background. text-white = white text. text-center = text in the middle. py-3 = space up and down. -->
+    <footer class="bg-dark text-white text-center py-3">
+      <span
+        class="t"
+        data-fi="Opiskelijan tekemä sivu. Ei virallista tietoa. Tarkat tiedot löytyvät koulun omista lähteistä."
+        data-sv="Sida gjord av en studerande. Inte officiell information. Exakta uppgifter finns i skolans egna källor."
+        data-en="Student project. Not official information. Check the school's own sources for exact details."
+        >Opiskelijan tekemä sivu. Ei virallista tietoa. Tarkat tiedot löytyvät
+        koulun omista lähteistä.</span
+      >
+      <!-- br = a new line -->
+      <br />
+      <!-- My name has its own colour: author = CSS. -->
+      <span class="author">Ahmed</span>, Ohjelmistokehittäjä, 2026
+    </footer>
+
+    <!--  JAVASCRIPT: language change -->
+    <script>
+      // Every text with class "t" has 3 texts: data-fi, data-sv and data-en.
+      // When a language button is clicked, this function puts the chosen language in every "t" text.
+      function setLang(lang) {
+        var texts = document.querySelectorAll(".t"); // find all texts with class t
+        for (var i = 0; i < texts.length; i++) {
+          texts[i].textContent = texts[i].dataset[lang]; // lang is fi, sv or en
+        }
+      }
+    </script>
+  </body>
+</html>
